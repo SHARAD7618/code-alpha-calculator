@@ -1,0 +1,133 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: radial-gradient(circle at top, #202744, #050814);
+  color: #f5f5f5;
+}
+
+.calculator {
+  width: 320px;
+  background: linear-gradient(145deg, #151a2b, #111624);
+  border-radius: 18px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7);
+  padding: 18px;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 12px;
+}
+
+.calc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calc-header h1 {
+  font-size: 1.1rem;
+  margin: 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a7b2ff;
+}
+
+.display {
+  background: radial-gradient(circle at top right, #252f4f, #121626);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.history {
+  min-height: 18px;
+  font-size: 0.75rem;
+  color: #8891c7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.screen {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #fdfdfd;
+  font-size: 1.8rem;
+  text-align: right;
+  outline: none;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 1.05rem;
+  color: #f7f7f7;
+  background: radial-gradient(circle at top, #262e4a, #161b2d);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease,
+    background 0.12s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  outline: none;
+  background: radial-gradient(circle at top, #2c3658, #181d32);
+}
+
+.btn:active,
+.btn.active {
+  transform: translateY(1px);
+  box-shadow: 0 3px 7px rgba(0, 0, 0, 0.7);
+}
+
+.btn-op {
+  background: radial-gradient(circle at top, #3b4a7a, #283154);
+}
+
+.btn-equals {
+  grid-row: span 2;
+  background: linear-gradient(145deg, #ff8c3a, #ff5a2f);
+}
+
+.btn-equals:hover,
+.btn-equals:focus-visible {
+  background: linear-gradient(145deg, #ffa24f, #ff6a3f);
+}
+
+.btn-zero {
+  grid-column: span 2;
+}
+
+.btn-func {
+  color: #ffcf7a;
+}
+
+@media (max-width: 400px) {
+  .calculator {
+    width: 95%;
+    max-width: 340px;
+  }
+}
+
+
